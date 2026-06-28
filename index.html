@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Aurum — A Michelin-starred dining experience where culinary artistry meets elegance. Reserve your table today."/>
+<title>AURUM — Fine Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loading">
+  <div class="loading-logo">AURUM</div>
+  <div class="loading-sub">Fine Dining &amp; Culinary Arts</div>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="navigate('home');closeMobile();">Home</a>
+  <a href="#" onclick="navigate('about');closeMobile();">About</a>
+  <a href="#" onclick="navigate('menu');closeMobile();">Menu</a>
+  <a href="#" onclick="navigate('gallery');closeMobile();">Gallery</a>
+  <a href="#" onclick="navigate('chef');closeMobile();">Chef</a>
+  <a href="#" onclick="navigate('reservations');closeMobile();">Reservations</a>
+  <a href="#" onclick="navigate('testimonials');closeMobile();">Testimonials</a>
+  <a href="#" onclick="navigate('contact');closeMobile();">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="navigate('home');return false;">AURUM</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="navigate('home');return false;" class="active" data-page="home">Home</a></li>
+    <li><a href="#" onclick="navigate('about');return false;" data-page="about">About</a></li>
+    <li><a href="#" onclick="navigate('menu');return false;" data-page="menu">Menu</a></li>
+    <li><a href="#" onclick="navigate('gallery');return false;" data-page="gallery">Gallery</a></li>
+    <li><a href="#" onclick="navigate('chef');return false;" data-page="chef">Chef</a></li>
+    <li><a href="#" onclick="navigate('testimonials');return false;" data-page="testimonials">Reviews</a></li>
+    <li><a href="#" onclick="navigate('contact');return false;" data-page="contact">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="navigate('reservations');return false;">Reserve a Table</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt=""/>
+</div>
+
+<!-- COOKIE BANNER -->
+<div id="cookie">
+  <p>We use cookies to enhance your dining experience on our website. By continuing, you accept our cookie policy.</p>
+  <button id="cookie-accept" onclick="acceptCookie()">Accept</button>
+</div>
+
+<!-- =================== HOME PAGE =================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="particles" id="particles"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">★ Michelin Starred Since 2018 ★</span>
+      <h1 class="hero-title">Where Every<br/>Bite is a <em>Journey</em></h1>
+      <p class="hero-sub">A sanctuary of flavour and refinement — crafted by nature, composed by art, served with soul.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="navigate('reservations');return false;">Reserve a Table</a>
+        <a href="#" class="btn-outline" onclick="navigate('menu');return false;">View Our Menu</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      <div class="marquee-item">Fine Dining <span class="dot"></span></div>
+      <div class="marquee-item">Seasonal Menu <span class="dot"></span></div>
+      <div class="marquee-item">Michelin Star <span class="dot"></span></div>
+      <div class="marquee-item">Private Events <span class="dot"></span></div>
+      <div class="marquee-item">Wine Cellar <span class="dot"></span></div>
+      <div class="marquee-item">Chef's Table <span class="dot"></span></div>
+      <div class="marquee-item">Fine Dining <span class="dot"></span></div>
+      <div class="marquee-item">Seasonal Menu <span class="dot"></span></div>
+      <div class="marquee-item">Michelin Star <span class="dot"></span></div>
+      <div class="marquee-item">Private Events <span class="dot"></span></div>
+      <div class="marquee-item">Wine Cellar <span class="dot"></span></div>
+      <div class="marquee-item">Chef's Table <span class="dot"></span></div>
+    </div>
+  </div>
+
+  <!-- FEATURED DISHES -->
+  <section>
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Signature Selection</span>
+        <h2 class="section-title">Dishes That <em>Define</em> Us</h2>
+      </div>
+      <div class="dishes-grid mt-80">
+        <div class="dish-card reveal-scale">
+          <div class="dish-badge">Chef's Choice</div>
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" alt="Signature Dish" loading="lazy"/>
+          <div class="dish-overlay"></div>
+          <div class="dish-info">
+            <div class="dish-name">Truffle Seared Wagyu</div>
+            <div class="dish-price">$185</div>
+          </div>
+        </div>
+        <div class="dish-card reveal-scale" style="transition-delay:0.1s">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Lobster Bisque" loading="lazy"/>
+          <div class="dish-overlay"></div>
+          <div class="dish-info">
+            <div class="dish-name">Atlantic Lobster Bisque</div>
+            <div class="dish-price">$78</div>
+          </div>
+        </div>
+        <div class="dish-card reveal-scale" style="transition-delay:0.2s">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Truffle Pasta" loading="lazy"/>
+          <div class="dish-overlay"></div>
+          <div class="dish-info">
+            <div class="dish-name">Black Truffle Tagliatelle</div>
+            <div class="dish-price">$92</div>
+          </div>
+        </div>
+        <div class="dish-card reveal-scale" style="transition-delay:0.3s">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="Pan Seared Salmon" loading="lazy"/>
+          <div class="dish-overlay"></div>
+          <div class="dish-info">
+            <div class="dish-name">Wild Scottish Salmon</div>
+            <div class="dish-price">$115</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-num" data-count="18">0</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.1s">
+          <div class="stat-num" data-count="3">0</div>
+          <div class="stat-label">Michelin Stars</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.2s">
+          <div class="stat-num" data-count="47">0</div>
+          <div class="stat-label">International Awards</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.3s">
+          <div class="stat-num" data-count="98">0</div>
+          <div class="stat-label">Guest Satisfaction %</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR STORY PREVIEW -->
+  <section>
+    <div class="container">
+      <div class="story-split">
+        <div class="story-img-wrap reveal-left">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="Restaurant Ambiance" loading="lazy"/>
+          <div class="story-img-badge">
+            <strong>18</strong>
+            <span>Years of<br/>Mastery</span>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">A Legacy of <em>Taste</em></h2>
+          <div class="gold-line"></div>
+          <p class="section-desc">Founded in 2006 in the heart of the city, Aurum was born from a singular obsession — to create food that not only nourishes, but transforms. Every dish we serve is a love letter to the finest ingredients the earth offers.</p>
+          <p class="section-desc" style="margin-top:20px;">Our philosophy is simple: respect the ingredient, trust the season, and let the flavour speak for itself.</p>
+          <a href="#" class="btn-outline" style="margin-top:40px;display:inline-block;" onclick="navigate('about');return false;">Discover Our Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:60px">
+        <span class="section-label">The Aurum Experience</span>
+        <h2 class="section-title">Why Guests <em>Return</em></h2>
+      </div>
+      <div class="why-grid reveal">
+        <div class="why-item">
+          <div class="why-icon">🌿</div>
+          <h3>Seasonal & Local</h3>
+          <p>Every menu changes with the seasons, sourced from our network of trusted local farmers and artisan producers.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🔥</div>
+          <h3>Culinary Mastery</h3>
+          <p>Our chefs have trained under the world's greatest kitchens — from Paris to Tokyo — bringing global technique home.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🥂</div>
+          <h3>Curated Wine Cellar</h3>
+          <p>Over 600 labels selected by our sommelier team, spanning three continents and five decades of vintages.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">✨</div>
+          <h3>Impeccable Service</h3>
+          <p>We believe hospitality is an art. Each guest receives service that feels personal, warm, and utterly seamless.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY PREVIEW -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:0">
+        <span class="section-label">Visual Journey</span>
+        <h2 class="section-title">Inside <em>Aurum</em></h2>
+      </div>
+      <div class="gallery-preview mt-80 reveal">
+        <div class="gallery-preview-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Dining"/></div>
+        <div class="gallery-preview-item"><img src="https://images.unsplash.com/photo-1428515613728-6b4607e44363?w=500&q=80" alt="Kitchen"/></div>
+        <div class="gallery-preview-item"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=500&q=80" alt="Chef"/></div>
+        <div class="gallery-preview-item"><img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=500&q=80" alt="Wine"/></div>
+        <div class="gallery-preview-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" alt="Interior"/></div>
+      </div>
+      <div style="text-align:center;margin-top:48px" class="reveal">
+        <a href="#" class="btn-outline" onclick="navigate('gallery');return false;">View Full Gallery</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS PREVIEW -->
+  <section style="background:var(--bg2);padding:120px 0">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:60px">
+        <span class="section-label">What Our Guests Say</span>
+        <h2 class="section-title">Moments Worth <em>Remembering</em></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+        <div class="testi-card reveal" style="transition-delay:0s">
+          <div class="quote-mark">"</div>
+          <p class="testi-text">An evening at Aurum is not a meal — it is a transcendental experience. The truffle wagyu alone justifies the journey.</p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James"/>
+            <div><div class="testi-name">James Whitfield</div><div class="testi-loc">London, UK</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:0.1s">
+          <div class="quote-mark">"</div>
+          <p class="testi-text">The most elegant dining room I have ever set foot in. Every detail, from the plating to the service, spoke of pure excellence.</p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sophie"/>
+            <div><div class="testi-name">Sophie Laurent</div><div class="testi-loc">Paris, France</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:0.2s">
+          <div class="quote-mark">"</div>
+          <p class="testi-text">We celebrated our anniversary here and it was absolutely magical. Aurum has earned its stars a hundred times over.</p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Marco"/>
+            <div><div class="testi-name">Marco Rossi</div><div class="testi-loc">Milan, Italy</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="cta-bg-text">AURUM</div>
+    <div style="position:relative;z-index:2">
+      <span class="section-label" style="display:block;text-align:center">Begin Your Journey</span>
+      <h2 class="section-title reveal" style="text-align:center">Reserve Your <em>Table</em></h2>
+      <p class="reveal" style="color:var(--muted);text-align:center;max-width:480px;margin:0 auto 48px;line-height:1.8">Every great evening starts with a single decision. Let tonight be yours.</p>
+      <div class="reveal" style="text-align:center">
+        <a href="#" class="btn-primary" onclick="navigate('reservations');return false;">Make a Reservation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" onclick="navigate('home');return false;">AURUM</a>
+          <p>A sanctuary of culinary excellence in the heart of the city. Three Michelin stars. Eighteen years of mastery.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" title="Instagram">✦</a>
+            <a href="#" class="footer-social" title="Facebook">f</a>
+            <a href="#" class="footer-social" title="Twitter">𝕏</a>
+            <a href="#" class="footer-social" title="TripAdvisor">★</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#" onclick="navigate('home');return false;">Home</a></li>
+            <li><a href="#" onclick="navigate('about');return false;">About Us</a></li>
+            <li><a href="#" onclick="navigate('menu');return false;">Our Menu</a></li>
+            <li><a href="#" onclick="navigate('gallery');return false;">Gallery</a></li>
+            <li><a href="#" onclick="navigate('chef');return false;">The Chef</a></li>
+            <li><a href="#" onclick="navigate('contact');return false;">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Opening Hours</h4>
+          <ul>
+            <li style="color:var(--muted);font-size:0.85rem;margin-bottom:12px;">Mon – Thu: 6pm – 11pm</li>
+            <li style="color:var(--muted);font-size:0.85rem;margin-bottom:12px;">Fri – Sat: 5pm – 12am</li>
+            <li style="color:var(--muted);font-size:0.85rem;margin-bottom:12px;">Sunday: 5pm – 10pm</li>
+            <li style="color:var(--gold);font-size:0.75rem;letter-spacing:0.1em;">Lunch: Fri – Sun, 12pm</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Stay Informed</h4>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:16px;line-height:1.6;">Be the first to know about seasonal menus, chef events, and exclusive evenings.</p>
+          <div class="newsletter-form">
+            <input class="newsletter-input" type="email" placeholder="Your email address"/>
+            <button class="newsletter-btn">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2024 Aurum Fine Dining. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+<!-- =================== ABOUT PAGE =================== -->
+<div class="page" id="page-about">
+  <div class="about-hero-grid">
+    <div class="about-hero-left"><div class="about-hero-overlay"></div></div>
+    <div class="about-hero-right"><div class="about-hero-overlay"></div></div>
+  </div>
+  <div class="container" style="padding-top:80px">
+    <div class="story-split reveal">
+      <div>
+        <span class="section-label">Our Philosophy</span>
+        <h2 class="section-title">More Than a <em>Restaurant</em></h2>
+        <div class="gold-line"></div>
+        <p class="section-desc">Aurum was never conceived as a restaurant. It was imagined as a conversation — between the chef and the season, between the land and the plate, between silence and flavour.</p>
+        <p class="section-desc" style="margin-top:16px">We have earned three Michelin stars not by chasing them, but by ignoring everything except the truth of what we cook.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:32px">
+        <div style="border-left:2px solid var(--gold);padding-left:28px">
+          <p style="font-family:var(--font-serif);font-size:1.3rem;font-style:italic;color:var(--muted);line-height:1.7">"The best ingredient in any kitchen is the restraint to let good produce speak without interruption."</p>
+          <span style="font-size:0.7rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;display:block;margin-top:16px">— Chef Léon Moreau, Founder</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=600&q=80" alt="Kitchen" style="width:100%;height:280px;object-fit:cover" loading="lazy"/>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div style="margin-top:120px">
+      <span class="section-label reveal">Our History</span>
+      <h2 class="section-title reveal">A <em>Timeline</em> of Excellence</h2>
+      <div class="history-timeline" style="margin-top:60px">
+        <div class="hist-item reveal">
+          <div class="hist-year">2006</div>
+          <div class="hist-content">
+            <h3>The Beginning</h3>
+            <p>Chef Léon Moreau opens Aurum in a modest 40-seat space in the city's old quarter. Within six months, the reservation list stretches to three months.</p>
+          </div>
+        </div>
+        <div class="hist-item reveal">
+          <div class="hist-year">2010</div>
+          <div class="hist-content">
+            <h3>First Michelin Star</h3>
+            <p>The Michelin Guide awards Aurum its first star — the first in our city's history. A new era of fine dining begins for our region.</p>
+          </div>
+        </div>
+        <div class="hist-item reveal">
+          <div class="hist-year">2014</div>
+          <div class="hist-content">
+            <h3>Chef's Table & Second Star</h3>
+            <p>We open our intimate eight-seat Chef's Table experience and receive our second Michelin star. The restaurant moves to its current iconic home.</p>
+          </div>
+        </div>
+        <div class="hist-item reveal">
+          <div class="hist-year">2018</div>
+          <div class="hist-content">
+            <h3>Three Stars</h3>
+            <p>The highest honour in gastronomy. Three Michelin stars. We donate a portion of every tasting menu to our local agricultural foundation.</p>
+          </div>
+        </div>
+        <div class="hist-item reveal">
+          <div class="hist-year">2024</div>
+          <div class="hist-content">
+            <h3>The Next Chapter</h3>
+            <p>Aurum continues to evolve — always seasonal, always honest, always seeking the next great idea on the plate and in the glass.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM -->
+    <div style="margin-top:120px;margin-bottom:120px">
+      <span class="section-label reveal">The People</span>
+      <h2 class="section-title reveal">Meet the <em>Minds</em> Behind the Magic</h2>
+      <div class="team-grid mt-80">
+        <div class="team-card reveal">
+          <div class="team-img"><img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80" alt="Chef" loading="lazy"/></div>
+          <div class="team-name">Léon Moreau</div>
+          <div class="team-role">Executive Chef & Founder</div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.1s">
+          <div class="team-img"><img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=400&q=80" alt="Sous Chef" loading="lazy"/></div>
+          <div class="team-name">Isabelle Chen</div>
+          <div class="team-role">Head Pastry Chef</div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.2s">
+          <div class="team-img"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Sommelier" loading="lazy"/></div>
+          <div class="team-name">Raphael Santini</div>
+          <div class="team-role">Head Sommelier</div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.3s">
+          <div class="team-img"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&q=80" alt="Manager" loading="lazy"/></div>
+          <div class="team-name">Claire Dubois</div>
+          <div class="team-role">General Manager</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AWARDS -->
+    <div style="margin-bottom:120px">
+      <span class="section-label reveal">Recognition</span>
+      <h2 class="section-title reveal">Our <em>Awards</em></h2>
+      <div class="awards-grid mt-80">
+        <div class="award-card reveal">
+          <div class="icon">⭐</div>
+          <h3>3 Michelin Stars</h3>
+          <p>The highest distinction in the culinary world, awarded 2018 and retained every year since.</p>
+        </div>
+        <div class="award-card reveal" style="transition-delay:0.1s">
+          <div class="icon">🏆</div>
+          <h3>World's 50 Best — #12</h3>
+          <p>Recognised among the world's most extraordinary dining destinations for six consecutive years.</p>
+        </div>
+        <div class="award-card reveal" style="transition-delay:0.2s">
+          <div class="icon">🌟</div>
+          <h3>James Beard Award</h3>
+          <p>Outstanding Restaurant award for sustained excellence in food, atmosphere, and hospitality.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER REPEAT -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" onclick="navigate('home');return false;">AURUM</a>
+          <p>A sanctuary of culinary excellence in the heart of the city. Three Michelin stars. Eighteen years of mastery.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social">✦</a>
+            <a href="#" class="footer-social">f</a>
+            <a href="#" class="footer-social">𝕏</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Navigate</h4><ul>
+          <li><a href="#" onclick="navigate('home');return false;">Home</a></li>
+          <li><a href="#" onclick="navigate('menu');return false;">Menu</a></li>
+          <li><a href="#" onclick="navigate('gallery');return false;">Gallery</a></li>
+          <li><a href="#" onclick="navigate('contact');return false;">Contact</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Hours</h4><ul>
+          <li style="color:var(--muted);font-size:0.85rem;margin-bottom:10px">Mon–Thu: 6pm–11pm</li>
+          <li style="color:var(--muted);font-size:0.85rem;margin-bottom:10px">Fri–Sat: 5pm–12am</li>
+          <li style="color:var(--muted);font-size:0.85rem">Sunday: 5pm–10pm</li>
+        </ul></div>
+        <div class="footer-col"><h4>Reserve</h4>
+          <a href="#" class="btn-primary" style="display:inline-block;margin-top:8px" onclick="navigate('reservations');return false;">Book a Table</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2024 Aurum Fine Dining. All rights reserved.</span>
+        <div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- =================== MENU PAGE =================== -->
+<div class="page" id="page-menu">
+  <div class="page-hero" style="background:none;">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1600&q=80')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1>Our <em style="font-style:italic;color:var(--gold)">Menu</em></h1>
+      <p>Seasonal · Honest · Inspired</p>
+    </div>
+  </div>
+  <div class="container" style="padding-top:80px;padding-bottom:120px">
+    <div class="menu-cats">
+      <button class="menu-cat active" onclick="switchCat(this,'breakfast')">Breakfast</button>
+      <button class="menu-cat" onclick="switchCat(this,'lunch')">Lunch</button>
+      <button class="menu-cat" onclick="switchCat(this,'dinner')">Dinner</button>
+      <button class="menu-cat" onclick="switchCat(this,'desserts')">Desserts</button>
+      <button class="menu-cat" onclick="switchCat(this,'drinks')">Drinks</button>
+    </div>
+
+    <!-- BREAKFAST -->
+    <div class="menu-items active" id="cat-breakfast">
+      <div class="menu-card reveal">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=500&q=80" alt="Eggs Benedict" loading="lazy"/><div class="menu-card-tag">Chef's Favourite</div></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Truffle Eggs Benedict</div><div class="menu-card-price">$38</div></div>
+          <p class="menu-card-desc">Farm-fresh eggs, hand-pulled smoked salmon, Hollandaise infused with black truffle, on artisan sourdough.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.1s">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=500&q=80" alt="Avocado Toast" loading="lazy"/></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Heritage Avocado Toast</div><div class="menu-card-price">$28</div></div>
+          <p class="menu-card-desc">Heirloom tomatoes, whipped ricotta, wild herb oil, pressed caviar, on dark rye levain.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.2s">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=500&q=80" alt="French Toast" loading="lazy"/></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Brioche French Toast</div><div class="menu-card-price">$24</div></div>
+          <p class="menu-card-desc">Thick-cut brioche, Madagascan vanilla cream, seasonal berry compote, edible gold dust.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LUNCH -->
+    <div class="menu-items" id="cat-lunch">
+      <div class="menu-card reveal">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80" alt="Soup" loading="lazy"/><div class="menu-card-tag">Seasonal</div></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">White Asparagus Velouté</div><div class="menu-card-price">$42</div></div>
+          <p class="menu-card-desc">Spring asparagus, aged Comté foam, hazelnut oil, crispy capers, sourdough crouton.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.1s">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80" alt="Salad" loading="lazy"/></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Heritage Grain Salad</div><div class="menu-card-price">$36</div></div>
+          <p class="menu-card-desc">Farro, spelt, roasted heritage vegetables, pomegranate, micro herbs, white balsamic.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.2s">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500&q=80" alt="Burger" loading="lazy"/><div class="menu-card-tag">Most Popular</div></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Wagyu Smash Burger</div><div class="menu-card-price">$58</div></div>
+          <p class="menu-card-desc">A5 Wagyu blend, aged cheddar, truffle aioli, onion jam, served with hand-cut fries.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DINNER -->
+    <div class="menu-items" id="cat-dinner">
+      <div class="menu-card reveal">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Wagyu" loading="lazy"/><div class="menu-card-tag">Signature</div></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Seared Wagyu Tenderloin</div><div class="menu-card-price">$185</div></div>
+          <p class="menu-card-desc">A5 Japanese Wagyu, black truffle jus, foie gras butter, Bordelaise, pomme purée.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.1s">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&q=80" alt="Salmon" loading="lazy"/></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Wild Scottish Salmon</div><div class="menu-card-price">$115</div></div>
+          <p class="menu-card-desc">Pan-roasted salmon, cauliflower mousseline, caviar beurre blanc, sea herbs, crispy skin.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.2s">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80" alt="Pasta" loading="lazy"/></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Black Truffle Tagliatelle</div><div class="menu-card-price">$92</div></div>
+          <p class="menu-card-desc">House-made tagliatelle, Périgord truffle cream, aged Parmesan, toasted breadcrumbs.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-items" id="cat-desserts">
+      <div class="menu-card reveal">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=80" alt="Cake" loading="lazy"/><div class="menu-card-tag">Chef's Special</div></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Valrhona Chocolate Soufflé</div><div class="menu-card-price">$28</div></div>
+          <p class="menu-card-desc">70% Valrhona chocolate, Tahitian vanilla ice cream, cocoa dust, edible gold.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.1s">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&q=80" alt="Crème Brûlée" loading="lazy"/></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Classic Crème Brûlée</div><div class="menu-card-price">$22</div></div>
+          <p class="menu-card-desc">Madagascan vanilla custard, caramelised sugar crust, seasonal berry garnish.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.2s">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&q=80" alt="Mille Feuille" loading="lazy"/></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Gold Leaf Mille-Feuille</div><div class="menu-card-price">$32</div></div>
+          <p class="menu-card-desc">Caramelised puff pastry, Champagne cream, raspberry coulis, edible 24K gold leaf.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-items" id="cat-drinks">
+      <div class="menu-card reveal">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=500&q=80" alt="Cocktail" loading="lazy"/><div class="menu-card-tag">Signature</div></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">The Golden Hour</div><div class="menu-card-price">$28</div></div>
+          <p class="menu-card-desc">Aged bourbon, honey syrup, saffron bitters, edible gold flakes, smoked rosemary sprig.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.1s">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Wine" loading="lazy"/></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Vintage Burgundy</div><div class="menu-card-price">$180</div></div>
+          <p class="menu-card-desc">Domaine Leroy Gevrey-Chambertin 2015. Red fruits, earth, spice. Supreme Pinot Noir.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="menu-card reveal" style="transition-delay:0.2s">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80" alt="Champagne" loading="lazy"/></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><div class="menu-card-name">Dom Pérignon Blanc</div><div class="menu-card-price">$340</div></div>
+          <p class="menu-card-desc">2013 vintage. Toasted brioche, white peach, mineral elegance. The icon of Champagne.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border-top:1px solid var(--border);padding-top:32px;justify-content:center">
+        <span class="footer-copy">© 2024 Aurum Fine Dining</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- =================== GALLERY PAGE =================== -->
+<div class="page" id="page-gallery">
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1>Our <em style="color:var(--gold);font-style:italic">Gallery</em></h1>
+      <p>Beauty in every frame</p>
+    </div>
+  </div>
+  <div class="container" style="padding-top:80px;padding-bottom:120px">
+    <div class="reveal"><span class="section-label">Photography</span><h2 class="section-title">A Feast for the <em>Eyes</em></h2></div>
+    <div class="gallery-masonry mt-80">
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Fine Dining" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80" alt="Wagyu" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80" alt="Ambiance" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=80" alt="Interior" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1576867757603-05b134ebc379?w=700&q=80" alt="Chef" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1565299715199-866c917206bb?w=700&q=80" alt="Pizza" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700&q=80" alt="Bowl" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1428515613728-6b4607e44363?w=700&q=80" alt="Kitchen" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=700&q=80" alt="Wine" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=80" alt="Pasta" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&q=80" alt="Dessert" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+      <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)"><img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=700&q=80" alt="Wine Bar" loading="lazy"/><div class="gallery-hover"><div class="gallery-zoom">⊕</div></div></div>
+    </div>
+  </div>
+  <footer><div class="container"><div class="footer-bottom" style="border-top:1px solid var(--border);padding-top:32px;justify-content:center"><span class="footer-copy">© 2024 Aurum Fine Dining</span></div></div></footer>
+</div>
+
+<!-- =================== CHEF PAGE =================== -->
+<div class="page" id="page-chef">
+  <div class="container">
+    <div class="chef-hero">
+      <div class="chef-portrait reveal-left">
+        <div class="chef-portrait-frame"></div>
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=700&q=80" alt="Chef Léon Moreau" loading="lazy"/>
+      </div>
+      <div class="reveal-right">
+        <span class="section-label">The Artist</span>
+        <h2 class="section-title">Chef <em>Léon Moreau</em></h2>
+        <div class="gold-line"></div>
+        <p class="section-desc">Léon Moreau did not discover his passion for cooking — it found him. At eleven, he was already deconstructing his grandmother's bouillabaisse, curious about every ingredient. At twenty-three, he stood in the kitchens of Alain Ducasse and understood, finally, what food could truly be.</p>
+        <p class="section-desc" style="margin-top:16px">Today, with three Michelin stars and eighteen years at the helm of Aurum, Léon remains as obsessive as ever — about provenance, about technique, about the precise moment a dish becomes something more than food.</p>
+        <div class="chef-award-strip">
+          <div class="chef-award"><strong>3</strong><span>Michelin Stars</span></div>
+          <div class="chef-award"><strong>18+</strong><span>Years Leading</span></div>
+          <div class="chef-award"><strong>47</strong><span>Awards Won</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <section style="padding-top:0;padding-bottom:120px">
+      <div class="reveal"><span class="section-label">Career Path</span><h2 class="section-title">A Life in the <em>Kitchen</em></h2></div>
+      <div class="timeline" style="margin-top:60px">
+        <div class="tl-item reveal">
+          <div class="tl-year">1985</div>
+          <div class="tl-title">Born, Lyon, France</div>
+          <p class="tl-desc">Grew up surrounded by the food culture of Lyon — France's gastronomic capital. His mother's kitchen was his first school.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">2001</div>
+          <div class="tl-title">Le Cordon Bleu, Paris</div>
+          <p class="tl-desc">Graduated top of his class. Won the Institut's coveted Grand Diplôme and a scholarship to stage in Tokyo.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">2003</div>
+          <div class="tl-title">Alain Ducasse, Monaco</div>
+          <p class="tl-desc">Two years under the master. Learned rigour, restraint, and the philosophy that luxury is never excessive — only exact.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">2006</div>
+          <div class="tl-title">Founded Aurum</div>
+          <p class="tl-desc">Opened Aurum at 21 with 40 seats and a singular vision. Fully booked within a week. The rest is history.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">2018</div>
+          <div class="tl-title">Third Michelin Star</div>
+          <p class="tl-desc">A moment of quiet tears in the kitchen. "It is not about the stars. It is about what you owe to every person who sits at your table."</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-bg-text">CHEF</div>
+    <div style="position:relative;z-index:2">
+      <h2 class="section-title reveal" style="text-align:center">Dine at the <em>Chef's Table</em></h2>
+      <p class="reveal" style="color:var(--muted);text-align:center;max-width:420px;margin:0 auto 48px;line-height:1.8">An intimate eight-seat experience with Léon cooking directly for you. Available Friday and Saturday evenings.</p>
+      <div class="reveal" style="text-align:center"><a href="#" class="btn-primary" onclick="navigate('reservations');return false;">Request Chef's Table</a></div>
+    </div>
+  </div>
+
+  <footer><div class="container"><div class="footer-bottom" style="border-top:1px solid var(--border);padding-top:32px;justify-content:center"><span class="footer-copy">© 2024 Aurum Fine Dining</span></div></div></footer>
+</div>
+
+<!-- =================== RESERVATIONS PAGE =================== -->
+<div class="page" id="page-reservations">
+  <div class="reservation-wrap container">
+    <div class="res-info reveal-left">
+      <span class="section-label">Book Your Evening</span>
+      <h2 class="section-title">Reserve a <em>Table</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-desc">Whether it's an intimate dinner for two or a private celebration, Aurum offers an experience unlike any other. Reservations are recommended at least 2 weeks in advance.</p>
+
+      <div style="margin-top:48px">
+        <div class="res-info-item">
+          <div class="res-icon">🕐</div>
+          <div><div class="res-label">Opening Hours</div><div class="res-value">Monday–Thursday 6pm–11pm<br/>Friday–Saturday 5pm–Midnight<br/>Sunday 5pm–10pm</div></div>
+        </div>
+        <div class="res-info-item">
+          <div class="res-icon">📍</div>
+          <div><div class="res-label">Location</div><div class="res-value">12 Rue de la Lumière<br/>Paris, France 75001</div></div>
+        </div>
+        <div class="res-info-item">
+          <div class="res-icon">📞</div>
+          <div><div class="res-label">Phone</div><div class="res-value">+33 1 42 60 00 00</div></div>
+        </div>
+        <div class="res-info-item">
+          <div class="res-icon">✉</div>
+          <div><div class="res-label">Email</div><div class="res-value">reservations@aurum-restaurant.com</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-form reveal-right">
+      <div id="reservation-form">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Léon"/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Moreau"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="leon@example.com"/></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+33 1 00 00 00 00"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Date</label><input type="date"/></div>
+          <div class="form-group"><label>Preferred Time</label>
+            <select>
+              <option>Select a time</option>
+              <option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option>
+              <option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option>
+              <option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option>
+              <option>9:30 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Number of Guests</label>
+          <select>
+            <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+            <option>4 Guests</option><option>5 Guests</option><option>6+ Guests</option>
+            <option>Chef's Table (8)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Special Requests</label>
+          <textarea placeholder="Dietary requirements, occasion, seating preferences…"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitReservation()">Confirm Reservation</button>
+      </div>
+      <div class="success-msg" id="success-msg">
+        <span class="check">✓</span>
+        <h3>Reservation Confirmed</h3>
+        <p>Thank you for choosing Aurum. A confirmation has been sent to your email. We look forward to welcoming you.</p>
+        <div class="gold-line" style="margin:24px auto;width:60px"></div>
+        <p style="font-size:0.8rem;color:var(--muted)">Should you need to modify your reservation, please contact us at least 48 hours in advance.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer style="margin-top:80px"><div class="container"><div class="footer-bottom" style="border-top:1px solid var(--border);padding-top:32px;justify-content:center"><span class="footer-copy">© 2024 Aurum Fine Dining</span></div></div></footer>
+</div>
+
+<!-- =================== TESTIMONIALS PAGE =================== -->
+<div class="page" id="page-testimonials">
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1600&q=80')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1>Guest <em style="color:var(--gold);font-style:italic">Stories</em></h1>
+      <p>Words from those who've dined</p>
+    </div>
+  </div>
+  <div class="container" style="padding-top:80px;padding-bottom:120px">
+    <div class="reveal"><span class="section-label">Testimonials</span><h2 class="section-title">Moments Worth <em>Sharing</em></h2></div>
+
+    <div class="testimonials-slider" style="margin-top:60px">
+      <div class="testimonials-track" id="tTrack">
+        <!-- Slide 1 -->
+        <div class="testimonial-slide">
+          <div class="testi-card reveal"><div class="quote-mark">"</div><p class="testi-text">An evening at Aurum transcends dining. It is theatre, philosophy, and nourishment all at once. I wept at the wagyu course.</p><div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James"/><div><div class="testi-name">James Whitfield</div><div class="testi-loc">London, UK</div></div></div></div>
+          <div class="testi-card reveal" style="transition-delay:0.1s"><div class="quote-mark">"</div><p class="testi-text">Every dish told a story of a land, a season, and a moment in time. Aurum does not serve food — it curates memories.</p><div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sophie"/><div><div class="testi-name">Sophie Laurent</div><div class="testi-loc">Paris, France</div></div></div></div>
+          <div class="testi-card reveal" style="transition-delay:0.2s"><div class="quote-mark">"</div><p class="testi-text">The most extraordinary dining experience of my life. Chef Moreau is a genius. The truffle tagliatelle alone would justify the journey.</p><div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Marco"/><div><div class="testi-name">Marco Rossi</div><div class="testi-loc">Milan, Italy</div></div></div></div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="testimonial-slide">
+          <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">We proposed here. The sommelier knew. The service turned the entire evening into something we will never forget. Pure magic.</p><div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="David"/><div><div class="testi-name">David &amp; Mia Chen</div><div class="testi-loc">New York, USA</div></div></div></div>
+          <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">The Chef's Table experience was humbling. Watching Léon work is witnessing the kind of focus that borders on meditative art.</p><div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=100&q=80" alt="Yuki"/><div><div class="testi-name">Yuki Tanaka</div><div class="testi-loc">Tokyo, Japan</div></div></div></div>
+          <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">Nothing I have written about food in twenty years could prepare me for Aurum. It redefined my understanding of what a restaurant can be.</p><div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=100&q=80" alt="Elena"/><div><div class="testi-name">Elena Vasquez</div><div class="testi-loc">Madrid, Spain</div></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-nav">
+      <div class="slider-dot active" onclick="goSlide(0)"></div>
+      <div class="slider-dot" onclick="goSlide(1)"></div>
+    </div>
+
+    <!-- RATING SUMMARY -->
+    <div style="margin-top:100px;text-align:center;padding:60px;background:var(--card);border:1px solid var(--border)" class="reveal">
+      <div style="font-family:var(--font-serif);font-size:6rem;font-weight:300;color:var(--gold);line-height:1">4.9</div>
+      <div class="stars" style="justify-content:center;font-size:1.2rem;margin:16px 0">★★★★★</div>
+      <p style="color:var(--muted);font-size:0.85rem">Based on 2,400+ verified reviews across Google, TripAdvisor, and Yelp</p>
+    </div>
+  </div>
+  <footer><div class="container"><div class="footer-bottom" style="border-top:1px solid var(--border);padding-top:32px;justify-content:center"><span class="footer-copy">© 2024 Aurum Fine Dining</span></div></div></footer>
+</div>
+
+<!-- =================== CONTACT PAGE =================== -->
+<div class="page" id="page-contact">
+  <div class="contact-grid container">
+    <div class="reveal-left">
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title">Get in <em>Touch</em></h2>
+      <div class="gold-line"></div>
+
+      <div class="contact-map">
+        <div class="map-placeholder"></div>
+        <div class="map-label">
+          <div class="map-pin">📍</div>
+          <span style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold)">12 Rue de la Lumière, Paris</span>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="res-icon">📍</div>
+        <div><div class="res-label">Address</div><div class="res-value">12 Rue de la Lumière, Paris 75001, France</div></div>
+      </div>
+      <div class="contact-detail">
+        <div class="res-icon">📞</div>
+        <div><div class="res-label">Telephone</div><div class="res-value">+33 1 42 60 00 00</div></div>
+      </div>
+      <div class="contact-detail">
+        <div class="res-icon">✉</div>
+        <div><div class="res-label">Email</div><div class="res-value">hello@aurum-restaurant.com</div></div>
+      </div>
+
+      <div style="margin-top:48px">
+        <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:24px">Opening Hours</h3>
+        <div class="hours-grid">
+          <div class="hours-item"><div class="hours-day">Monday – Thursday</div><div class="hours-time">6:00 PM – 11:00 PM</div></div>
+          <div class="hours-item"><div class="hours-day">Friday – Saturday</div><div class="hours-time">5:00 PM – Midnight</div></div>
+          <div class="hours-item"><div class="hours-day">Sunday</div><div class="hours-time">5:00 PM – 10:00 PM</div></div>
+          <div class="hours-item"><div class="hours-day">Lunch (Fri – Sun)</div><div class="hours-time">12:00 PM – 3:00 PM</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-right">
+      <div class="res-form" style="margin-top:0">
+        <span class="section-label">Send a Message</span>
+        <h3 style="font-family:var(--font-serif);font-size:1.8rem;margin-bottom:32px">We'd Love to <em style="font-style:italic">Hear</em> from You</h3>
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name"/></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="Your email"/></div>
+        <div class="form-group"><label>Subject</label>
+          <select><option>General Enquiry</option><option>Private Events</option><option>Chef's Table</option><option>Press &amp; Media</option><option>Feedback</option></select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea style="min-height:140px" placeholder="Tell us how we can help…"></textarea></div>
+        <button class="form-submit" onclick="this.textContent='Message Sent ✓';this.style.background='rgba(212,175,55,0.3)'">Send Message</button>
+      </div>
+
+      <!-- FAQ -->
+      <div style="margin-top:60px">
+        <h3 style="font-family:var(--font-serif);font-size:1.5rem;margin-bottom:32px">Frequently <em style="font-style:italic">Asked</em></h3>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Do you accommodate dietary restrictions? <span class="faq-arrow">+</span></button>
+          <div class="faq-a"><p>Absolutely. Please inform us of any dietary requirements, allergies, or preferences when making your reservation. Our kitchen can accommodate most needs, including vegan, gluten-free, and kosher menus.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What is your dress code? <span class="faq-arrow">+</span></button>
+          <div class="faq-a"><p>Smart casual to formal. We ask that guests avoid sportswear, beachwear, or overly casual attire. We want every guest to feel their best for a special evening.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Is parking available? <span class="faq-arrow">+</span></button>
+          <div class="faq-a"><p>Valet parking is available Thursday through Saturday evenings. There are also several public car parks within a short walk. We can arrange private car service upon request.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Can I host a private event? <span class="faq-arrow">+</span></button>
+          <div class="faq-a"><p>Yes. Our private dining room seats up to 20 guests and can be exclusively reserved for celebrations, corporate dinners, and special occasions. Please contact us to discuss your requirements.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="margin-top:80px">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:1px solid var(--border);padding-top:32px;justify-content:center">
+        <span class="footer-copy">© 2024 Aurum Fine Dining. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
